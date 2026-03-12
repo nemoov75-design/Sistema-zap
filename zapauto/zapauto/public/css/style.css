@@ -1,0 +1,94 @@
+/* ZapAuto - Estilos Personalizados */
+
+/* Fontes */
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: #f4f6f9;
+  color: #333;
+}
+
+/* Sidebar hover */
+.hover-green:hover {
+  background-color: rgba(37, 211, 102, 0.15) !important;
+}
+
+/* Cards sem transição brusca */
+.card {
+  transition: box-shadow 0.2s ease;
+}
+.card:hover {
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1) !important;
+}
+
+/* Scrollbar personalizada para o terminal de logs */
+#log-container::-webkit-scrollbar {
+  width: 6px;
+}
+#log-container::-webkit-scrollbar-track {
+  background: #2a2a3e;
+}
+#log-container::-webkit-scrollbar-thumb {
+  background: #44475a;
+  border-radius: 3px;
+}
+#log-container::-webkit-scrollbar-thumb:hover {
+  background: #6272a4;
+}
+
+/* Badge de status piscando quando conectando */
+@keyframes pulse-badge {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+.badge-pulse {
+  animation: pulse-badge 1.5s infinite;
+}
+
+/* QR Code com borda animada */
+#qr-image {
+  transition: transform 0.3s ease;
+}
+#qr-image:hover {
+  transform: scale(1.05);
+}
+
+/* Tabela de mensagens */
+.table td {
+  vertical-align: middle;
+}
+
+/* Form switches maiores */
+.form-check-input[role="switch"] {
+  width: 2.5em;
+  height: 1.3em;
+  cursor: pointer;
+}
+
+/* Animação de entrada de novas linhas de log */
+@keyframes fadeInLog {
+  from { opacity: 0; transform: translateX(-10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.log-line {
+  animation: fadeInLog 0.2s ease;
+}
+
+/* Toast de notificação */
+.toast-container {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  z-index: 9999;
+}
+
+/* Ajuste do conteúdo principal */
+main {
+  min-height: calc(100vh - 56px);
+}
+
+/* Responsividade da sidebar */
+@media (max-width: 768px) {
+  #sidebar {
+    display: none !important;
+  }
+}
